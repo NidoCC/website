@@ -16,7 +16,7 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Fira Sans",
+      name: "DM Sans",
       cssVariable: "--font-sans",
     },
     {
