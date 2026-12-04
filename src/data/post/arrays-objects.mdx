@@ -1,0 +1,315 @@
+---
+title: "Arrays & Objects"
+description: "Week 8: Objection! (and array-tion?)"
+authors: ["Hongmeng Zhai"]
+uploaded: 1796300029000
+lastUpdated: 1796407918000
+tags: ["Week 8", "TypeScript"] 
+thumbnail: '/images/test-post.jpg'
+---
+
+I have heard from a few people that it's rather easy to read and understand code, but that when it comes to writing code, it becomes easy to get stuck and blank. So...
+
+Before you type any code:
+1. **Restate** the problem in your own words
+2. **Example:** write one input and the output you expect
+3. **Steps:** solve the example by hand, then write the steps as comments
+4. **Code:** turn each comment into code, running it after each step
+
+This will be called the "Plan First" card.
+
+If you've taken programming courses before, step 3 and 4 may sound familiar: that's called writing *pseudocode* before actual code, which can help you organize yourself when you need it.
+
+---
+
+Using the Plan First card, try out this problem:
+
+**Problem:** Write a function `bigger(a: number, b: number)` that returns the larger of two numbers.
+
+:::spoiler[Answer]
+```ts
+// 1. Restate: given two numbers, give back the bigger one.
+// 2. Example: bigger(3, 7) should return 7.
+// 3. Steps:
+//    - if a is greater than b, return a
+//    - otherwise return b
+// 4. Code:
+function bigger(a: number, b: number): number {
+  if (a > b) {
+    return a;
+  } else {
+    return b;
+  }
+}
+
+console.log(bigger(3, 7)); // 7
+console.log(bigger(10, 2)); // 10
+
+```
+:::
+
+Now, same thing - different problem:
+
+**Problem:** Write a function `isTeen(age: number)` that returns `true` if the age is 13 to 19, otherwise `false`.
+
+:::spoiler[Answer]
+```ts
+// 1. Restate: if age is between 13 and 19 inclusive, return true, otherwise false.
+// 2. Example: isTeen(15) should return true.
+// 3. Steps:
+//    - if age is greater than or equal to 13 AND age is less than or equal to 19, return true
+//    - otherwise return false
+// 4. Code:
+function isTeen(age: number): boolean {
+  return age >= 13 && age <= 19;
+}
+```
+:::
+
+---
+
+## Arrays
+
+A variable...
+
+```ts
+// like:
+let someNumber = 37;
+// or like:
+let someString = "hello, world!";
+```
+
+...only holds one value. What if we want a *list* of values?
+
+Behold... the **array**!
+
+```ts 
+let helloItsAnArray: number[] = [1, 2, 3, 4];
+```
+
+To some, an array is a data structure that stores a contiguous collection of elements. To us, it's a list of values under a single variable!
+
+One of the ways to access an array's items is via the bracket notation by index. It's very similar to strings, as in the 0th position holds the 1st element!
+
+```ts
+let fruits: string[] = ["Apple", "Banana", "Cherry"];
+
+console.log(fruits[0]); // -> "Apple"
+```
+
+In a string:
+
+```ts
+let greeting: string = "Hello, world!";
+
+console.log(greeting[0]); // -> "H"
+```
+
+Following this logic, you could say that strings are just arrays of individual characters. That is, a collection of contiguous characters.
+
+Some of the string's methods work on arrays (kind of because of what I just said above), like `.length`!
+
+```ts
+let fruits: string[] = ["Apple", "Banana", "Cherry"];
+
+console.log(fruits.length); // -> 3
+```
+
+You can also modify arrays (in JavaScript/TypeScript), like so:
+
+```ts
+let fruits: string[] = ["Apple", "Banana", "Cherry"];
+
+fruits[1] = "Blueberry"; // changes the element at the 1st position to "Blueberry"
+fruits.push("Mango"); // adds the element to the end of the array
+console.log(fruits); // -> [ 'Apple', 'Blueberry', 'Cherry', 'Mango' ]
+```
+
+If you're curious of all the methods available on arrays, check out the [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods)!
+
+Also notice how TypeScript doesn't like it when you add or change values of the array with other values of different types. It knows that `fruits` should be an array of strings, so doing `fruits.push(42)` doesn't make sense.
+
+Now, when accessing an element in the array, especially the last one, be careful of this off-by-one error:
+
+```ts
+console.log(fruits[fruits.length]);     // undefined (there is nothing past the end)
+console.log(fruits[fruits.length - 1]); // the LAST item
+```
+
+And in order to loop through an array:
+
+```ts
+let fruits: string[] = ["Apple", "Banana", "Cherry"];
+
+for (let i = 0; i < fruits.length; i++) {
+  console.log(`${i}: ${fruits[i]}`);
+}
+
+/*
+* output:
+* "0: Apple" 
+* "1: Banana"
+* "2: Cherry"
+*/
+```
+
+The choice to use `i < fruits.length` over `i <= fruits.length` is deliberate: you don't want to go past the last item's position, which is `fruits.length - 1`.
+
+### Try it yourself!
+
+Replace the `___` (and follow the instructions)!
+
+```ts
+let scores: number[] = [72, 85, 90, 64, 88];
+
+// 1. Print the first score
+console.log(scores[___]);
+
+// 2. Print the LAST score without typing the number 4
+console.log(scores[scores.length - ___]);
+
+// 3. Add the score 95 to the end
+scores.___(95);
+
+// 4. Use a loop to print every score
+
+// 5. Use a loop to add up all the scores and print the total
+```
+
+:::spoiler[Answer]
+```ts
+let scores: number[] = [72, 85, 90, 64, 88];
+
+// 1. Print the first score
+console.log(scores[0]);
+
+// 2. Print the LAST score without typing the number 4
+console.log(scores[scores.length - 1);
+
+// 3. Add the score 95 to the end
+scores.push(95);
+
+// 4. Use a loop to print every score
+for (let i = 0; i < scores.length; i++) {
+  console.log(scores[i]);
+}
+
+// 5. Use a loop to add up all the scores and print the total
+let total = 0;
+for (let i = 0; i < scores.length; i++) {
+  total += scores[i];
+  // or
+  // total = total + scores[i]
+}
+console.log(total):
+```
+:::
+
+---
+
+## Objects
+
+Arrays are for a collection of things we want to store in a row for easy access. What about a bunch of labeled details we want to store in a single variable?
+
+Let's imagine a student. She's called Alice. We know three things about Alice: her name, her age, and whether she's enrolled or not to our super duper ultra cool course.
+
+Let's try it with just variables first:
+
+```ts
+let studentName = "Alice";
+let studentAge = 15;
+let studentEnrolled = true;
+```
+
+This is rather inefficient. Let's see how we would do this with an object:
+
+```ts
+let student = {
+  name: "Alice",
+  age: 15,
+  enrolled: true,
+}
+```
+
+In my opinion, that looks cleaner. But judging by how during a previous meeting you people said that string templates looked worse than using `+` signs, I've kind of lost hope. 
+
+Anyway, we can access the values inside the object by using the `.` (dot) notation, like so:
+
+```ts
+let student = {
+  name: "Alice",
+  age: 15,
+  enrolled: true,
+}
+
+console.log(student.name); // -> "Alice"
+console.log(student.age); // -> 15
+console.log(student.enrolled); // -> true
+```
+
+You can also change the values that are stored inside an object, also with the dot notation:
+
+```ts
+let student = {
+  name: "Alice",
+  age: 15,
+  enrolled: true,
+}
+
+student.name = "Max";
+student.age = 16;
+
+console.log(student.name); // -> "Max"
+console.log(student.age); // -> 16
+
+```
+
+Notice how if you assign the value of an object to another value of a different type than the original, TypeScript will yell at you. It won't stop you from running the code, but it will tell you that you shouldn't be doing that.
+
+---
+
+**Array vs Object**: when should I use which?
+
+- **Array:** a *list of similar things* you access by position (scores, names, prices)
+- **Object:** *one thing with several details* you access by name (a student, a book, a game character)
+
+Think of an array as a row of numbered lockers, while an object is a contact card with labeled fields.
+
+---
+
+## Activity!
+
+To get you practice writing some arrays and objects!
+
+```ts
+// 1. Create an object called book with: title (string), author (string),
+//    pages (number), isRead (boolean)
+// 2. Print: "Title by Author (N pages)" using a template literal
+// 3. Change isRead to the opposite of the original value
+// 4. Use if/else to print "Finished it!" or "Still on my list"
+```
+
+:::spoiler[Example Answer]
+```ts
+let book = {
+  title: "Noughts and Crosses",
+  author: "Malorie Blackman",
+  pages: 512,
+  isRead: false,
+}
+
+console.log(`${book.title} by ${book.author} (${book.pages} pages)`)
+
+book.isRead = !book.isRead;
+
+if (book.isRead) {
+  console.log("Finished it!");
+} else {
+  console.log("Still on my list")
+}
+```
+:::
+
+---
+
+That's it for week 8! Thank you for reading!!!!! yippie
