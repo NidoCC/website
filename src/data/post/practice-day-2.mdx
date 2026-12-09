@@ -1,0 +1,149 @@
+---
+title: "Practice Day 2"
+description: "Week 9: another practice day! aren't we all excited?"
+authors: ["Hongmeng Zhai"]
+uploaded: 1796857365000
+lastUpdated: 1796857365000
+tags: ["Week 9", "Practice", "TypeScript"]
+thumbnail: '/images/test-post.jpg'
+---
+
+Here we go again. 
+
+## Arrays of objects (objects inside of arrays)
+
+Remember how we define objects?
+
+```ts
+let game = {
+  title: "Minecraft",
+  hours: 300,
+  rating: 10
+};
+```
+
+And remember how we define arrays?
+
+```ts
+let fruits = ["Apple", "Cherry", "Mango"];
+```
+
+Now just slap them together!
+
+```ts
+// PURELY ILLUSTRATIVE: THESE DO NOT REFLECT MY ACTUAL OPINION ON SAID GAMES
+let games = [
+  { title: "Chess", hours: 300, rating: 10 },
+  { title: "Minecraft", hours: 120, rating: 9 },
+  { title: "Celeste", hours: 20, rating: 8 },
+];
+```
+
+Make sure you understand the syntax.
+
+But how can we work with such a complicated structure?
+
+```ts
+console.log(games.length);          // -> 3
+console.log(games[0]);              // -> the whole first object
+console.log(games[0].title);        // -> Chess
+console.log(games[0].title.length); // -> 5
+```
+
+We can loop over that array like this:
+
+```ts
+for (let i = 0; i < games.length; i++) {
+  console.log(`${games[i].title}: ${games[i].rating}/10`);
+}
+
+/*
+* output:
+* "Chess: 10/10"
+* "Minecraft: 9/10"
+* "Celeste: 8/10"
+*/
+```
+
+And as with arrays like these, we can add another element by pushing it in:
+
+```ts
+games.push({ title: "Deltarune", hours: 80, rating: 10 });
+```
+
+## Pair practice
+
+A pair picks a theme. Can be games, books, football players, etc. They then decide who starts typing first. 
+
+When the pair reaches a level, they raise the amount of fingers that is their level (level 1 is 1 finger, and so on).
+
+### Level 1
+
+Create an array of 3-4 objects about your theme. Each object needs at least 3 properties (including a number). Use a loop to print one sentence per object.
+
+:::spoiler[Solution with the theme of games]
+```ts
+let games = [
+  { title: "Chess", hours: 300, rating: 10 },
+  { title: "Minecraft", hours: 120, rating: 9 },
+  { title: "Celeste", hours: 20, rating: 8 },
+];
+
+for (let i = 0; i < games.length; i++) {
+  console.log(`${games[i].title} has ${games[i].hours} hours and a rating of ${games[i].rating}.`);
+}
+```
+:::
+
+### Level 2
+
+Count how many items pass a test (for example, a rating of 9 or higher) and print the count along with their names.
+
+:::spoiler[Solution following the previous solution]
+```ts
+let count = 0;
+for (let i = 0; i < games.length; i++) {
+  if (games[i].rating >= 9) {
+    count++;
+    console.log(games[i].title);
+  }
+}
+console.log(`${count} games rated 9 or higher`);
+```
+
+
+### Level 3 (stretch)
+
+Write a function that returns the title of the top-rated item, if your objects have ratings. If not, just the highest numerical value you assigned to it (you had to have at least 1 numerical value per object).
+
+:::spoiler[Solution following the previous solutions]
+```ts
+function highestRated(items: { title: string; rating: number }[]): string {
+  let best = items[0];
+  for (let i = 1; i < items.length; i++) {
+    if (items[i].rating > best.rating) {
+      best = items[i];
+    }
+  }
+  return best.title;
+}
+
+console.log(highestRated(games));
+```
+
+`{ title: string; rating: number }[]` just means that the type is an array `[]` of objects that have the shape `{ title: string; rating: number }`.
+:::
+
+## Teach-back
+
+Pairs turn to each other. Each person in the pair has 60 seconds (total 2 minutes) to explain the code line-by-line WITHOUT looking at the original instructions. The listener asks one question if possible. Then switch.
+
+One pair will then be asked to explain all their code to the entire group.
+
+## Build your own cheatsheet
+
+Everyone creates a file called `my_cheatsheet.ts` using the template at the end of this file. For each concept, they write one small example in their own words plus a "use it when" comment.
+
+---
+
+Short day, eh?
